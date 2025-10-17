@@ -38,6 +38,8 @@ def get_available_functions() -> Dict[str, Callable]:
         'replace': lambda x, old, new: str(x).replace(old, new) if x is not None else None,
         'left': lambda x, n: str(x)[:n] if x is not None else None,
         'right': lambda x, n: str(x)[-n:] if x is not None else None,
+        'lpad': lambda x, length, pad: str.ljust(str(x), length, str(pad)) if x is not None else None,
+        'rpad': lambda x, length, pad: str.rjust(str(x), length, str(pad)) if x is not None else None,
 
         # Conditional functions
         'if_then_else': lambda condition, then_val, else_val: then_val if condition else else_val,
